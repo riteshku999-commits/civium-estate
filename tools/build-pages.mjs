@@ -19,6 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { bakeFile } from "./bake.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://civiumestate.com";
@@ -116,14 +117,19 @@ function detailRows(p) {
 }
 
 // ───────────────────────── shared chrome (copied from index.html so it never drifts) ─────────────────────────
+// 1) Fill index.html from data/site.json + data/contact.json, 2) copy its header/footer into the generated pages.
+bakeFile();
+const siteCfg = readJSON("data/site.json", {});
+const BRAND = siteCfg.brand || {};
+const NAME = BRAND.name || "Civium Estate";
 const indexHtml = read("index.html");
 const grab = (re, what) => { const m = indexHtml.match(re); if (!m) throw new Error("Could not find " + what + " in index.html"); return m[0]; };
-const fixLinks = h => h.replace(/href="#/g, 'href="/#').replace(/(src|href)="images\//g, '$1="/images/');
+const fixLinks = h => h.replace(/<!--@\/?bake:\w+-->/g, "").replace(/href="#/g, 'href="/#').replace(/(src|href)="images\//g, '$1="/images/');
 const HEADER = fixLinks(grab(/<header class="header">[\s\S]*?<\/header>/, "header"));
 const FOOTER = fixLinks(grab(/<footer class="seo-footer">[\s\S]*?<\/footer>/, "footer"));
 const WA_FLOAT = fixLinks(grab(/<a class="whatsapp-float"[\s\S]*?<\/a>/, "WhatsApp button"));
 const FONTS = grab(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/, "fonts link");
-const FAVICONS = `<link rel="icon" type="image/png" href="/images/logo-icon.png">\n  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">`;
+const FAVICONS = `<link rel="icon" type="image/png" href="/${esc(String(BRAND.logoIcon || "images/logo-icon.png").replace(/^\/+/, ""))}">\n  <link rel="apple-touch-icon" href="/${esc(String(BRAND.appleIcon || "images/apple-touch-icon.png").replace(/^\/+/, ""))}">`;
 
 const contact = (readJSON("data/contact.json", {}).contact) || {};
 const PHONE_RAW = (contact.phoneRaw || "+916290781373").replace(/\D/g, "");
@@ -145,7 +151,7 @@ function layout({ title, description, canonical, ogImage, ogType = "website", js
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:image" content="${esc(ogImage)}">
-  <meta property="og:site_name" content="Civium Estate">
+  <meta property="og:site_name" content="${esc(BRAND.name || "Civium Estate")}">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
@@ -237,7 +243,7 @@ function propertyPage(p) {
   const { rows, nearby } = detailRows(p);
   const price = p.priceLabel || fmtPrice(p.price);
   const intent = p.category === "commercial" ? "Commercial Property" : "Property";
-  const title = `${p.title} – ${type} for Sale in ${area}, Kolkata | Civium Estate`;
+  const title = `${p.title} – ${type} for Sale in ${area}, Kolkata | ${NAME}`;
   const d = plain(p.description);
   const description = clip(`${p.title}: ${type} for sale in ${area}, Kolkata${price ? " at " + price : ""}. ${d}`, 158);
   const related = active.filter(o => o.id !== p.id && o.location === p.location).slice(0, 3);
@@ -250,7 +256,7 @@ function propertyPage(p) {
     ...(p.price > 0 ? { offers: { "@type": "Offer", priceCurrency: "INR", price: Math.round(p.price * 100000), availability: p.soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock", seller: { "@id": BUSINESS_ID }, url } } : {}),
     about: { "@type": "Place", name: p.title, address: { "@type": "PostalAddress", addressLocality: area + ", Kolkata", addressRegion: "West Bengal", addressCountry: "IN" } }
   }, breadcrumbLD(crumbs)];
-  const waText = `Hi Civium Estate, I'm interested in "${p.title}" (${url}). Could you please share more details?`;
+  const waText = `Hi ${NAME}, I'm interested in "${p.title}" (${url}). Could you please share more details?`;
 
   const body = `<main class="pg-main">
   <div class="container">
@@ -275,7 +281,7 @@ function propertyPage(p) {
           ${p.oldPriceLabel ? `<p class="pg-old">${esc(p.oldPriceLabel)}</p>` : ""}
           <p class="pg-price">${esc(price)}</p>
           ${p.soldOut ? '<p class="pg-soldnote">This property has been sold. <a href="/properties/">See similar properties</a>.</p>' : ctaHTML(waText)}
-          <p class="pg-box-note">Civium Estate · ${esc(contact.address && contact.address.line2 || "Salt Lake Sector V, Kolkata")}</p>
+          <p class="pg-box-note">${esc(NAME)} · ${esc(contact.address && contact.address.line2 || "Salt Lake Sector V, Kolkata")}</p>
         </div>
       </aside>
     </div>
@@ -296,10 +302,10 @@ function areaPage(loc, list) {
   const area = locLabel(loc), url = SITE + areaPath(loc);
   const types = [...new Set(list.map(p => typeLabel(p.type)))];
   const n = list.length;
-  const title = `Properties for Sale in ${area}, Kolkata – ${types.slice(0, 3).join(", ")} | Civium Estate`;
+  const title = `Properties for Sale in ${area}, Kolkata – ${types.slice(0, 3).join(", ")} | ${NAME}`;
   const editorial = areasData[loc] && (Array.isArray(areasData[loc].intro) ? areasData[loc].intro : areasData[loc].intro ? [areasData[loc].intro] : []);
-  const auto = `Civium Estate currently lists ${n} ${n === 1 ? "property" : "properties"} for sale in ${area}, Kolkata, ${priceRange(list)}. Available: ${types.join(", ")}. Call or WhatsApp us for site visits, floor plans and the latest availability.`;
-  const description = clip(`${n} ${n === 1 ? "property" : "properties"} for sale in ${area}, Kolkata ${priceRange(list)} – ${types.join(", ")}. Verified listings from Civium Estate.`, 158);
+  const auto = `${NAME} currently lists ${n} ${n === 1 ? "property" : "properties"} for sale in ${area}, Kolkata, ${priceRange(list)}. Available: ${types.join(", ")}. Call or WhatsApp us for site visits, floor plans and the latest availability.`;
+  const description = clip(`${n} ${n === 1 ? "property" : "properties"} for sale in ${area}, Kolkata ${priceRange(list)} – ${types.join(", ")}. Verified listings from ${NAME}.`, 158);
   const crumbs = [["Home", SITE + "/", "/"], ["Properties", SITE + "/properties/", "/properties/"], [area, url, areaPath(loc)]];
   const ld = [{
     "@context": "https://schema.org", "@type": "CollectionPage", "@id": url + "#page", url, name: `Properties for Sale in ${area}, Kolkata`, inLanguage: "en-IN",
@@ -312,7 +318,7 @@ function areaPage(loc, list) {
     <header class="pg-head"><p class="pg-eyebrow">Kolkata · ${esc(area)}</p><h1>Properties for Sale in ${esc(area)}, Kolkata</h1></header>
     <section class="pg-sec">${(editorial && editorial.length ? editorial : [auto]).map(t => `<p class="pg-lead">${esc(t)}</p>`).join("")}</section>
     <div class="pg-grid">${list.map(cardHTML).join("")}</div>
-    <section class="pg-sec pg-contact"><h2>Looking for something specific in ${esc(area)}?</h2><p>Tell us your budget and requirements and we will shortlist options for you.</p>${ctaHTML(`Hi Civium Estate, I'm looking for a property in ${area}, Kolkata. Could you please help?`)}</section>
+    <section class="pg-sec pg-contact"><h2>Looking for something specific in ${esc(area)}?</h2><p>Tell us your budget and requirements and we will shortlist options for you.</p>${ctaHTML(`Hi ${NAME}, I'm looking for a property in ${area}, Kolkata. Could you please help?`)}</section>
     ${others.length ? `<p class="pg-more">Also browse: ${others.map(l => `<a class="pg-link" href="${areaPath(l)}">${esc(locLabel(l))}</a>`).join(" · ")} · <a class="pg-link" href="/properties/">All of Kolkata</a></p>` : ""}
   </div></main>`;
   return layout({ title, description, canonical: url, ogImage: heroImg(list[0]), jsonld: ld, body });
@@ -321,8 +327,8 @@ function areaPage(loc, list) {
 function hubPage() {
   const url = SITE + "/properties/";
   const locs = [...new Set(active.map(p => p.location))];
-  const title = "Properties for Sale in Kolkata – Flats, Offices & More | Civium Estate";
-  const description = clip(`Browse ${active.length} ${active.length === 1 ? "property" : "properties"} for sale in Kolkata ${priceRange(active)} – ${[...new Set(active.map(p => typeLabel(p.type)))].join(", ")}. Civium Estate, Salt Lake Sector V.`, 158);
+  const title = `Properties for Sale in Kolkata – Flats, Offices & More | ${NAME}`;
+  const description = clip(`Browse ${active.length} ${active.length === 1 ? "property" : "properties"} for sale in Kolkata ${priceRange(active)} – ${[...new Set(active.map(p => typeLabel(p.type)))].join(", ")}. ${NAME}, Salt Lake Sector V.`, 158);
   const crumbs = [["Home", SITE + "/", "/"], ["Properties", url, "/properties/"]];
   const ld = [{
     "@context": "https://schema.org", "@type": "CollectionPage", "@id": url + "#page", url, name: "Properties for Sale in Kolkata", inLanguage: "en-IN", isPartOf: { "@id": SITE + "/#website" },
@@ -330,11 +336,11 @@ function hubPage() {
   }, breadcrumbLD(crumbs)];
   const body = `<main class="pg-main"><div class="container">
     ${crumbsHTML(crumbs)}
-    <header class="pg-head"><p class="pg-eyebrow">Civium Estate</p><h1>Properties for Sale in Kolkata</h1></header>
+    <header class="pg-head"><p class="pg-eyebrow">${esc(NAME)}</p><h1>Properties for Sale in Kolkata</h1></header>
     <section class="pg-sec"><p class="pg-lead">${active.length ? `Browse ${active.length} ${active.length === 1 ? "property" : "properties"} currently available across Kolkata. Each listing has photos, key details and nearby places. Call or WhatsApp us to arrange a site visit.` : "New listings are being added. Please contact us for current availability."}</p>
     ${locs.length ? `<p class="pg-more">By area: ${locs.map(l => `<a class="pg-link" href="${areaPath(l)}">${esc(locLabel(l))}</a>`).join(" · ")}</p>` : ""}</section>
     <div class="pg-grid">${active.map(cardHTML).join("")}</div>
-    <section class="pg-sec pg-contact"><h2>Can't find what you need?</h2><p>We also have off-market options. Share your requirement and we will get back to you.</p>${ctaHTML("Hi Civium Estate, I'm looking for a property in Kolkata. Could you please help?")}</section>
+    <section class="pg-sec pg-contact"><h2>Can't find what you need?</h2><p>We also have off-market options. Share your requirement and we will get back to you.</p>${ctaHTML(`Hi ${NAME}, I'm looking for a property in Kolkata. Could you please help?`)}</section>
   </div></main>`;
   return layout({ title, description, canonical: url, ogImage: active[0] ? heroImg(active[0]) : SITE + "/images/og-image.jpg", jsonld: ld, body });
 }

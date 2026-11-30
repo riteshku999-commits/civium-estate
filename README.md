@@ -24,6 +24,8 @@ It is a plain static site: no framework, no package manager. Whatever is in this
 | `tools/build-pages.mjs` | Generator (plain Node, no dependencies) for the pages below |
 | `properties/`, `areas/`, `sitemap.xml`, `data/.page-state.json` | **Generated. Do not edit by hand**; they are overwritten on every rebuild |
 | `css/pages.css`, `js/pages.js` | Styles and small script used only by the generated pages |
+| `data/site.json` | **All home-page text and brand settings** (hero, services, about, numbers, testimonials, partners, footer, RERA, SEO text, logo paths). Edited from the admin **Website** tab |
+| `tools/bake.mjs` | Fills the `<!--@bake:NAME-->` blocks in `index.html` from `site.json` + `contact.json`. **Do not hand-edit inside those markers** |
 | `data/areas.json` | Optional intro text per area for the area pages, e.g. `{"saltlake": {"intro": "..."}}` |
 | `.github/workflows/build-pages.yml` | Runs the generator whenever listings change |
 | `images/properties/` | Photos uploaded through the admin page (created on first upload) |
@@ -70,6 +72,12 @@ Service ID is `service_tgcfhw2`. The public key sits in `script.js`, which is no
 **Change phone, email, address, hours or social links.** Edit `data/contact.json`. Then also check the hard-coded copies listed under "Known issues".
 
 **Change a section's wording or layout.** Edit `index.html` and `css/style.css`. Search the CSS for the section's class prefix (`about-`, `ep-` for explore properties, `enq-` for the enquiry modal, `sell-` for the sell form, `why-`, `partner-`, `footer-rera-`).
+
+## Editable site content (admin "Website" tab)
+
+The admin has three tabs: **Listings**, **Website** and **More**. *Website* edits contact info, logo/brand images, the top banner, services, why-choose cards, About, the numbers strip, testimonials, banks and builders, footer/RERA/WhatsApp text, Google title/description and area intros. Each save is one Git commit; the Action then runs `tools/bake.mjs`, which rewrites the marked blocks of `index.html` (and the header/footer copied into every generated page), so the real HTML always contains the text (good for SEO). Changes show up ~1–2 minutes after saving. *More* has a version history with one-tap **Restore** (listings + all website text) and settings.
+
+Not editable from the admin (still in code): the three forms and their EmailJS settings, the Sell wizard, labels for new area/type keys, and CSS.
 
 ## Generated SEO pages
 

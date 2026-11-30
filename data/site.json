@@ -1,0 +1,298 @@
+{
+  "brand": {
+    "name": "Civium Estate",
+    "tagline": "Real Estate Professional",
+    "logo": "images/logo.png",
+    "logoIcon": "images/logo-icon.png",
+    "appleIcon": "images/apple-touch-icon.png",
+    "ogImage": "images/og-image.jpg"
+  },
+  "seo": {
+    "title": "Real Estate Broker & Property Dealer in Kolkata | Civium Estate",
+    "description": "Civium Estate – real estate broker in Kolkata. Flats, offices & plots for sale and rent in Salt Lake, New Town, Rajarhat & more. Call +91 62907 81373.",
+    "ogTitle": "Civium Estate | Real Estate Broker in Kolkata",
+    "ogDescription": "Buy, sell or rent flats, offices & plots in Salt Lake, New Town, Rajarhat and across Kolkata with Civium Estate.",
+    "ogImageAlt": "Civium Estate – Real Estate Broker & Property Dealer in Kolkata",
+    "twitterDescription": "Buy, sell or rent flats, offices & plots across Kolkata with Civium Estate.",
+    "businessDescription": "Civium Estate is a Kolkata real estate broker helping clients buy, sell, rent and invest in residential and commercial properties across Salt Lake, New Town, Rajarhat and the rest of Kolkata.",
+    "priceRange": "₹₹₹",
+    "knowsAbout": [
+      "Residential property sales",
+      "Commercial property sales",
+      "Property rental",
+      "Real estate investment advisory",
+      "Home loan assistance"
+    ],
+    "areasServed": [
+      "Kolkata",
+      "Salt Lake, Kolkata",
+      "New Town, Kolkata",
+      "Rajarhat, Kolkata",
+      "EM Bypass, Kolkata",
+      "Ballygunge, Kolkata",
+      "Alipore, Kolkata",
+      "Behala, Kolkata",
+      "Park Street, Kolkata",
+      "Camac Street, Kolkata",
+      "Elgin Road, Kolkata",
+      "Howrah",
+      "Dankuni",
+      "Barasat"
+    ],
+    "streetAddress": "Unit-1703, Sidco Global Tower, CN-8/2, Salt Lake Sector V",
+    "locality": "Kolkata",
+    "region": "West Bengal",
+    "postalCode": "700091",
+    "latitude": 22.5735,
+    "longitude": 88.433,
+    "mapsQuery": "Sidco Global Tower Salt Lake Sector V Kolkata"
+  },
+  "hero": {
+    "image": "",
+    "title": "Your Trusted Real Estate Broker in Kolkata",
+    "subtitle": "Expert guidance for buying, selling, renting & investing in prime properties.",
+    "button": "Explore Services",
+    "mobileButton1": "View Properties →",
+    "mobileButton2": "Sell Your Property"
+  },
+  "services": {
+    "title": "How We Help You",
+    "items": [
+      {
+        "icon": "🏠",
+        "title": "Residential Properties",
+        "text": "Find your dream home from our curated portfolio of premium apartments, villas and independent houses across Kolkata."
+      },
+      {
+        "icon": "🏢",
+        "title": "Commercial Properties",
+        "text": "Office spaces, retail outlets, warehouses and commercial plots in high-growth zones for business expansion."
+      },
+      {
+        "icon": "🔑",
+        "title": "Rental Solutions",
+        "text": "Hassle-free rental services for both tenants and landlords with legal documentation and property management."
+      },
+      {
+        "icon": "📈",
+        "title": "Investment Advisory",
+        "text": "Strategic property investment guidance with market analysis, ROI projections and portfolio diversification."
+      },
+      {
+        "icon": "⚖️",
+        "title": "Legal Assistance",
+        "text": "End-to-end documentation support, title verification, agreement drafting and registration services."
+      },
+      {
+        "icon": "💰",
+        "title": "Home Loan Assistance",
+        "text": "Connect with top banks for competitive home loan rates and smooth financing approvals."
+      }
+    ]
+  },
+  "why": {
+    "title": "Why Choose Civium Estate",
+    "items": [
+      {
+        "icon": "🗺️",
+        "title": "Deep Market Knowledge",
+        "text": "15+ years navigating Kolkata's real estate landscape with insider insights on pricing, trends and emerging locations."
+      },
+      {
+        "icon": "🤝",
+        "title": "Client-First Approach",
+        "text": "We prioritize your needs over commissions. Honest advice, transparent pricing and no hidden charges."
+      },
+      {
+        "icon": "⚡",
+        "title": "End-to-End Support",
+        "text": "From property search to final registration, we handle everything so you don't have to worry about the process."
+      },
+      {
+        "icon": "🏆",
+        "title": "Proven Track Record",
+        "text": "Successfully closed 1000+ transactions worth ₹500Cr+ with satisfied clients across residential and commercial segments."
+      }
+    ]
+  },
+  "about": {
+    "enabled": true,
+    "photo": "https://i.ibb.co/chnmg3nW/preview.webp",
+    "photoAlt": "Sanjay Udasi — Founder, Civium Estate",
+    "name": "Sanjay Udasi",
+    "role": "Founder & Principal Consultant · Civium Estate",
+    "bio": "15+ years navigating Kolkata's real estate market. RERA registered. Helping families and investors make confident property decisions across Kolkata.",
+    "pills": [
+      "📋 RERA Registered",
+      "🏙️ 15+ Years",
+      "🤝 1000+ Transactions"
+    ],
+    "badge": {
+      "enabled": true,
+      "logo": "https://www.magicbricks.com/favicon.ico",
+      "title": "Magicbricks",
+      "subtitle": "5+ Year Certified Partner"
+    }
+  },
+  "stats": {
+    "title": "Trusted by Kolkata's Property Seekers",
+    "items": [
+      {
+        "value": 1000,
+        "label": "Families Found Their Homes"
+      },
+      {
+        "value": 500,
+        "label": "₹ Crores+ Transactions Closed"
+      },
+      {
+        "value": 50,
+        "label": "+ Localities Covered"
+      },
+      {
+        "value": 15,
+        "label": "Years of Market Expertise"
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "What Our Clients Say",
+    "items": [
+      {
+        "quote": "Civium Estate helped us find our dream home in New Town. They handled everything from site visits to loan paperwork. Highly professional!",
+        "author": "Rajiv & Priya Mehta"
+      },
+      {
+        "quote": "As first-time investors, we were clueless. Their investment advisory service gave us clarity and confidence. Great ROI so far!",
+        "author": "Ananya Kapoor, IT Professional"
+      },
+      {
+        "quote": "Transparent pricing, no hidden charges and prompt communication. They made selling my property hassle-free.",
+        "author": "Vikram Sharma, Business Owner"
+      },
+      {
+        "quote": "Found the perfect office space for our startup within budget. Their commercial property expertise is unmatched.",
+        "author": "Sneha Roy, Entrepreneur"
+      }
+    ]
+  },
+  "partners": {
+    "enabled": true,
+    "eyebrow": "Our Trusted Network",
+    "title": "Financing & Builder Partners",
+    "subtitle": "We connect you with India's leading banks and top developers for seamless transactions",
+    "banksTab": "🏦 Banking Partners",
+    "buildersTab": "🏗️ Builder Partners",
+    "banks": [
+      {
+        "name": "HDFC Bank",
+        "logo": "https://www.hdfcbank.com/content/api/contentstream-id/723fb80a-2dde-42a3-9793-7ae1be57c87f/ea1c41dd-5819-4491-8d3f-32b6b25af0db/favicon.ico",
+        "tag": "Home Loans from 8.4%"
+      },
+      {
+        "name": "ICICI Bank",
+        "logo": "https://www.icicibank.com/favicon.ico",
+        "tag": "Home Loans from 8.5%"
+      },
+      {
+        "name": "State Bank of India",
+        "logo": "https://www.onlinesbi.sbi/favicon.ico",
+        "tag": "Home Loans from 8.15%"
+      },
+      {
+        "name": "Axis Bank",
+        "logo": "https://www.axisbank.com/favicon.ico",
+        "tag": "Home Loans from 8.6%"
+      },
+      {
+        "name": "Kotak Mahindra",
+        "logo": "https://www.kotak.com/favicon.ico",
+        "tag": "Home Loans from 8.65%"
+      },
+      {
+        "name": "PNB Housing",
+        "logo": "https://www.pnbhousing.com/favicon.ico",
+        "tag": "Home Loans from 8.5%"
+      },
+      {
+        "name": "LIC Housing Finance",
+        "logo": "https://www.lichousing.com/favicon.ico",
+        "tag": "Home Loans from 8.35%"
+      },
+      {
+        "name": "Bank of Baroda",
+        "logo": "https://www.bankofbaroda.in/favicon.ico",
+        "tag": "Home Loans from 8.4%"
+      }
+    ],
+    "builders": [
+      {
+        "name": "Godrej Properties",
+        "logo": "https://www.godrejproperties.com/favicon.ico",
+        "tag": "Premium Residences"
+      },
+      {
+        "name": "PS Group",
+        "logo": "https://www.psgroup.in/favicon.ico",
+        "tag": "Kolkata's Finest"
+      },
+      {
+        "name": "Merlin Group",
+        "logo": "https://www.merlinprojects.com/favicon.ico",
+        "tag": "Landmark Projects"
+      },
+      {
+        "name": "Ambuja Realty",
+        "logo": "https://ambujagroup.com/favicon.ico",
+        "tag": "Integrated Townships"
+      },
+      {
+        "name": "Unitech Group",
+        "logo": "https://www.unitechgroup.com/favicon.ico",
+        "tag": "Commercial & Residential"
+      },
+      {
+        "name": "Hiland Group",
+        "logo": "https://www.hilandgroup.co.in/favicon.ico",
+        "tag": "New Town Specialists"
+      },
+      {
+        "name": "Bengal Shelter",
+        "logo": "https://bengalshelter.com/favicon.ico",
+        "tag": "Affordable Luxury"
+      }
+    ],
+    "ctaText": "Need help comparing loan options?",
+    "ctaButton": "Get Free Loan Consultation →"
+  },
+  "footer": {
+    "about": "Kolkata's trusted real estate broking firm with 15+ years of experience. We help you buy, sell, rent and invest in premium properties across all major localities in Kolkata, West Bengal.",
+    "services": [
+      "Residential Properties for Sale in Kolkata",
+      "Commercial Properties & Office Spaces",
+      "Property Rental Services",
+      "Real Estate Investment Advisory",
+      "Legal & Documentation Assistance",
+      "Home Loan Assistance"
+    ],
+    "areas": [
+      "Salt Lake & Sector V",
+      "New Town & Action Area",
+      "Rajarhat",
+      "EM Bypass",
+      "Howrah & Foreshore Road",
+      "Ballygunge & Alipore",
+      "Park Street & Camac Street",
+      "Behala & South Kolkata",
+      "Dankuni & Barasat"
+    ],
+    "reraEnabled": true,
+    "reraTitle": "RERA Verified",
+    "reraSub": "Government Registered & Regulated",
+    "reraLabel": "Reg. No.",
+    "reraNumber": "WBRERA/A/NOR/2025/000826",
+    "whatsappMessage": "Hi Civium Estate, I visited your website and I'm interested in a property. Could you please help me?",
+    "whatsappLabel": "Chat with us",
+    "copyright": "All rights reserved."
+  }
+}

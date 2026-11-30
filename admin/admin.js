@@ -44,7 +44,16 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, isErr ? 6000 : 3000);
   }
   const busy = (on, text) => { $("busy").hidden = !on; if (text) $("busyText").textContent = text; };
-  const show = name => ["viewLogin", "viewList", "viewForm"].forEach(v => { $(v).hidden = v !== name; window.scrollTo(0, 0); });
+  const VIEWS = ["viewLogin", "viewList", "viewForm", "viewSite", "viewEditor", "viewMore"];
+  const TAB_OF = { viewList: "list", viewSite: "site", viewMore: "more" };
+  const show = name => {
+    VIEWS.forEach(v => { $(v).hidden = v !== name; });
+    const tab = TAB_OF[name];
+    $("tabbar").hidden = !tab;
+    document.body.classList.toggle("has-tabbar", !!tab);
+    document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+    window.scrollTo(0, 0);
+  };
 
   // ───────────────────────── config ─────────────────────────
   let cfg = { token: "", repo: "riteshku999-commits/civium-estate", branch: "main", worker: "" };
@@ -193,6 +202,7 @@
       await loadList();
       saveCfg();
       show("viewList");
+      API.onReady && API.onReady();
     } catch (e) {
       err.textContent = e.status === 401 ? "That token wasn't accepted (it may have expired). Please check it." :
         e.status === 404 ? "Can't find the repository with this token. Check the token and repository name." : e.message;
@@ -400,7 +410,7 @@
     }).join("");
   }
 
-  async function shrinkImage(file, maxDim = 1600, quality = 0.82) {
+  async function shrinkImage(file, maxDim = 1600, quality = 0.82, png = false) {
     let bmp;
     try { bmp = await createImageBitmap(file, { imageOrientation: "from-image" }); }
     catch (e) {
@@ -409,8 +419,10 @@
     const w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
     const scale = Math.min(1, maxDim / Math.max(w, h));
     const c = document.createElement("canvas"); c.width = Math.round(w * scale); c.height = Math.round(h * scale);
-    const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(bmp, 0, 0, c.width, c.height);
-    return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("Could not process image")), "image/jpeg", quality));
+    const ctx = c.getContext("2d");
+    if (!png) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); }   // PNG keeps transparency (logos)
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("Could not process image")), png ? "image/png" : "image/jpeg", quality));
   }
 
   async function addFiles(files) {
@@ -737,6 +749,11 @@
     $("loginBtn").addEventListener("click", login);
     $("tokenInput").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
     $("logoutBtn").addEventListener("click", logout);
+    $("tabbar").addEventListener("click", e => {
+      const b = e.target.closest("button[data-tab]"); if (!b) return;
+      const t = b.dataset.tab;
+      if (t === "list") show("viewList"); else if (t === "site") { show("viewSite"); API.onSite && API.onSite(); } else { show("viewMore"); API.onMore && API.onMore(); }
+    });
     $("addBtn").addEventListener("click", () => openForm(null));
     $("backBtn").addEventListener("click", () => { if (confirm("Leave without saving?")) show("viewList"); });
     $("propList").addEventListener("click", onListClick);
@@ -815,13 +832,20 @@
     $("unitRows").addEventListener("click", e => { const b = e.target.closest('button[data-un="del"]'); if (b) { S.units.splice(+b.closest(".unit").dataset.i, 1); renderUnits(); } });
   }
 
+  // ───────────────────────── shared API for admin/site.js (Site + More tabs) ─────────────────────────
+  const API = window.CiviumAdmin = {
+    $, esc, toast, busy, show, gh, sleep, prettify, b64ToText, blobToB64, shrinkImage,
+    LOCATIONS, getCfg: () => cfg, setCfg: patch => { Object.assign(cfg, patch); saveCfg(); },
+    getProps: () => S.props, logout
+  };
+
   // ───────────────────────── boot ─────────────────────────
   async function boot() {
     wire();
     $("repoInput").value = cfg.repo; $("branchInput").value = cfg.branch; $("workerInput").value = cfg.worker || "";
     if (cfg.token) {
       busy(true, "Loading listings…");
-      try { await loadList(); show("viewList"); }
+      try { await loadList(); show("viewList"); API.onReady && API.onReady(); }
       catch (e) { cfg.token = ""; $("loginError").textContent = e.status === 401 ? "Your session expired. Please paste a fresh token." : e.message; $("loginError").hidden = false; show("viewLogin"); }
       finally { busy(false); }
     }

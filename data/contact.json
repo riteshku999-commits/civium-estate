@@ -1,7 +1,7 @@
 {
   "contact": {
     "email": "sales@civiumestate.com",
-    "phone": "+91 6290781373",
+    "phone": "+91 62907 81373",
     "phoneRaw": "+916290781373",
     "address": {
       "line1": "Unit-1703, Sidco Global Tower",
@@ -13,11 +13,25 @@
       "weekend": "Sunday: 10:00 AM - 4:00 PM"
     },
     "social": {
-      "whatsapp":  "https://wa.me/916290781373",
+      "whatsapp": "https://wa.me/916290781373",
       "instagram": "https://www.instagram.com/civiumestate",
-      "facebook":  "https://www.facebook.com/share/18ME9iTsCh/?mibextid=wwXIfr",
-      "linkedin":  "https://www.linkedin.com/in/civium-estate-9a21323a1",
-      "youtube":   "https://www.youtube.com/@civiumestate"
-    }
+      "facebook": "https://www.facebook.com/share/18ME9iTsCh/?mibextid=wwXIfr",
+      "linkedin": "https://www.linkedin.com/in/civium-estate-9a21323a1",
+      "youtube": "https://www.youtube.com/@civiumestate"
+    },
+    "hoursRows": [
+      {
+        "from": "Monday",
+        "to": "Saturday",
+        "open": "10:00",
+        "close": "19:00"
+      },
+      {
+        "from": "Sunday",
+        "to": "",
+        "open": "10:00",
+        "close": "16:00"
+      }
+    ]
   }
 }

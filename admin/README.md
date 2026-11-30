@@ -42,3 +42,8 @@ The worker only answers callers whose GitHub token can edit the repo. Cost is a 
 - Videos are not uploaded (too large for the repo). Add a public **YouTube** (video or Short) or **Instagram** (reel or post) link, or a direct `.mp4` link, under “Add a video link”. On the site, visitors open the listing and tap the video to play it. If an Instagram post is private or has embedding turned off, it won't play inline; an “Open on Instagram” link is always shown as a fallback.
 - Property photo size is limited by the phone's memory; a huge number of photos in one save can be slow. 5–8 per listing is ideal.
 - If a new area or property type is added, the site shows its name automatically (derived from the key).
+
+
+## Website and More tabs
+
+Bottom tabs: **Listings** (unchanged), **Website** (contact info, logo, banner, services, About, numbers, testimonials, partners, footer/RERA, Google text, area descriptions) and **More** (version history with Restore, settings, sign out). Code: `site.js` (section definitions at the top, so adding a field is one line). Saves go through the same atomic commit as listings; the site rebuilds itself in about 1–2 minutes.

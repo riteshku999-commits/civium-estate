@@ -161,9 +161,47 @@
     </form>
   </main>
 
+  <!-- ═══ SITE (hub of everything except listings) ═══ -->
+  <main id="viewSite" class="view" hidden>
+    <header class="topbar">
+      <div class="topbar-title"><strong>Website</strong><span class="muted">Everything visitors see, apart from listings</span></div>
+      <a class="btn btn-ghost btn-sm" href="../" target="_blank" rel="noopener">View site ↗</a>
+    </header>
+    <div id="siteHub"></div>
+  </main>
+
+  <!-- ═══ SECTION EDITOR ═══ -->
+  <main id="viewEditor" class="view" hidden>
+    <header class="topbar">
+      <button id="edBack" class="btn btn-ghost btn-sm">← Back</button>
+      <div class="topbar-title"><strong id="edTitle">Edit</strong></div>
+    </header>
+    <div id="edNote" class="notice" hidden></div>
+    <form id="edForm" novalidate>
+      <div id="edBody"></div>
+      <div class="fab-bar fab-split">
+        <button type="button" id="edReset" class="btn btn-ghost">↺ Undo edits</button>
+        <button type="submit" id="edSave" class="btn btn-primary">💾 Save &amp; publish</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- ═══ MORE ═══ -->
+  <main id="viewMore" class="view" hidden>
+    <header class="topbar"><div class="topbar-title"><strong>More</strong></div></header>
+    <div id="moreBody"></div>
+  </main>
+
+  <nav id="tabbar" class="tabbar" hidden>
+    <button data-tab="list" class="on"><span>🏠</span>Listings</button>
+    <button data-tab="site"><span>🛠️</span>Website</button>
+    <button data-tab="more"><span>⚙️</span>More</button>
+  </nav>
+
   <div id="toast" class="toast" hidden></div>
   <div id="busy" class="busy" hidden><div class="spinner"></div><p id="busyText">Working…</p></div>
 
   <script src="admin.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

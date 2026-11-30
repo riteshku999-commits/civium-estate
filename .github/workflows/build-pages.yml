@@ -1,4 +1,4 @@
-# Rebuilds the SEO pages (/properties/, /areas/, sitemap.xml) whenever listings change.
+# Rebuilds index.html content blocks + SEO pages (/properties/, /areas/, sitemap.xml) whenever listings or site text change.
 # Edits to data/properties.json (e.g. from the Listings Manager) trigger this automatically.
 name: Build property pages
 
@@ -8,6 +8,7 @@ on:
     paths:
       - "data/properties.json"
       - "data/contact.json"
+      - "data/site.json"
       - "data/areas.json"
       - "tools/**"
       - "index.html"
@@ -35,7 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A properties areas sitemap.xml data/.page-state.json
+          git add -A index.html properties areas sitemap.xml data/.page-state.json
           if git diff --cached --quiet; then
             echo "No changes to generated pages."
           else
