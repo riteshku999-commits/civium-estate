@@ -1,11 +1,11 @@
 {
   "/properties/": {
-    "hash": "9c46b0987eac043c",
-    "lastmod": "2026-11-30"
+    "hash": "768537947eb13375",
+    "lastmod": "2026-12-03"
   },
   "/areas/newtown/": {
-    "hash": "024c5bd6df417150",
-    "lastmod": "2026-11-30"
+    "hash": "144bb2d80a700794",
+    "lastmod": "2026-12-03"
   },
   "/areas/saltlake/": {
     "hash": "5f2ca39bccf2b24c",
@@ -16,8 +16,8 @@
     "lastmod": "2026-11-30"
   },
   "/properties/dtc-still-waters-new-town/": {
-    "hash": "76259405f7b1e214",
-    "lastmod": "2026-11-30"
+    "hash": "45eb630d31dbc6a9",
+    "lastmod": "2026-12-03"
   },
   "/properties/marinas-edge-mahisbathan/": {
     "hash": "c8df097bd19e1f8c",
@@ -27,8 +27,12 @@
     "hash": "89e3162424cefda2",
     "lastmod": "2026-11-30"
   },
+  "/properties/vinayak-21-acres/": {
+    "hash": "bac8b7a1c8f2bf8f",
+    "lastmod": "2026-12-03"
+  },
   "/": {
-    "hash": "5017416222cfbada",
-    "lastmod": "2026-11-30"
+    "hash": "7a8e39ba7fdb6215",
+    "lastmod": "2026-12-03"
   }
 }
