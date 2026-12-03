@@ -225,6 +225,63 @@
         }
       ],
       "slug": "eden-devprayag-foreshore-road"
+    },
+    {
+      "id": "p-004",
+      "slug": "vinayak-21-acres",
+      "title": "Vinayak 21 Acres",
+      "description": "Vinayak 21 Acres at Hatishala, off New Town Action Area III\nVinayak 21 Acres is a large green township by Vinayak Group at Hatishala, right off New Town Action Area III. Its heart is a first-of-its-kind 3-acre central park with lawns, cascading waters, cabanas, an open-air amphitheatre, skating rink, pickleball and badminton courts and play areas for every age.\n\nAround it rise towers 1A, 1B, 2A, 2B and 2C with 2 BHK and 3 BHK homes in Smart, Comfort and Luxury layouts — about 595 to 943 sq ft carpet (971 to 1,531 sq ft super built-up). 90% of homes are three-side open, layouts are Vaastu-compliant, and double-height sky terraces bring the outdoors in. Every bedroom and the living-dining get AC points, and each tower has three high-speed lifts.\n\nOutdoors there are an open-air futsal ground, lawn tennis court, cricket arena and practice nets, athletic and jogging tracks, cycling track, pet park, forest trail and a podium garden with pool. The project is IGBC Platinum pre-certified. Infosys, Wipro and ITC Infotech are 1–2 minutes away, Downtown Mall 7 minutes, Biswa Bangla Gate 12 minutes, with a shuttle bus to the nearest metro.",
+      "category": "residential",
+      "isHotDeal": true,
+      "featured": true,
+      "badge": "FEATURED",
+      "badgeClass": "featured",
+      "price": 72,
+      "priceLabel": "₹72 Lac Onwards",
+      "budget": "50-100",
+      "location": "newtown",
+      "type": "2bhk",
+      "soldOut": false,
+      "active": true,
+      "attributes": {
+        "mapLink": "Near Infosys, New Town Action Area III, Kolkata"
+      },
+      "unitTypes": [
+        {
+          "config": "3BHK 2BATH",
+          "size": "",
+          "parking": "",
+          "price": ""
+        },
+        {
+          "config": "3BHK 3BATH",
+          "size": "",
+          "parking": "",
+          "price": ""
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "images/properties/p-004-mx76u65s-1.jpg"
+        },
+        {
+          "type": "image",
+          "src": "images/properties/p-004-mx76u65s-2.jpg"
+        },
+        {
+          "type": "image",
+          "src": "images/properties/p-004-mx76u65s-3.jpg"
+        },
+        {
+          "type": "image",
+          "src": "images/properties/p-004-mx76u65s-4.jpg"
+        },
+        {
+          "type": "image",
+          "src": "images/properties/p-004-mx76u65s-5.jpg"
+        }
+      ]
     }
   ]
 }
